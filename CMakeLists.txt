@@ -16,6 +16,8 @@ qt_add_executable(ArabiziAutocorrect
     DictionaryManager.cpp
     SpellingVariations.h
     SpellingVariations.cpp
+    TextChecker.h
+    TextChecker.cpp
 )
 
 target_link_libraries(ArabiziAutocorrect

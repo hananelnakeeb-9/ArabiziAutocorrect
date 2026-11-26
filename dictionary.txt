@@ -22,15 +22,15 @@ youm 850
 so8ayar 750
 ya3melo 600
 drink 1000
-3omrek 800
 khalini 750
-dayman 950
+market 900
+3omrek 800
 3amalt 750
 afwan 850
 8alat 950
-za3lana 800
-market 900
+dayman 950
 be 1000
+za3lana 800
 sadee2 800
 far5 900
 3aks 800
@@ -402,7 +402,7 @@ goodmorning 900
 maybe 1000
 ommy 850
 3ayez 950
-bokra 1000
+bokra 1001
 ganb 850
 tomatem 850
 de2i2a 700
@@ -706,7 +706,7 @@ happen 950
 camera 850
 dah 950
 7orr 700
-shokran 1000
+shokran 1001
 fen 900
 tamanya 850
 keteer 950

@@ -66,8 +66,10 @@ vector<WordResult> TextChecker::checkSentence(
         {
             result.status = CORRECT;
             result.preferredSpelling = result.cleanedWord;
-        }
 
+            // Increase frequency whenever a dictionary word appears.
+            dictionaryManager.updateWordFrequency(result.cleanedWord, 1);
+        }
         // CASE 2: Word is a known spelling variation.
         else if (spellingVariations.isVariation(result.cleanedWord))
         {
@@ -79,6 +81,9 @@ vector<WordResult> TextChecker::checkSentence(
             {
                 result.status = VARIANT;
                 result.preferredSpelling = preferred;
+
+                // Increase the preferred word's frequency.
+                dictionaryManager.updateWordFrequency(preferred, 1);
             }
             else
             {

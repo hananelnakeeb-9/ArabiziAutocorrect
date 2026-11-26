@@ -11,6 +11,9 @@ qt_add_executable(ArabiziAutocorrect
     main.cpp
     HashTable.cpp
     HashTable.h
+    dictionary.txt
+    DictionaryManager.h
+    DictionaryManager.cpp
 )
 
 target_link_libraries(ArabiziAutocorrect

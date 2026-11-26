@@ -1,19 +1,351 @@
+
 #include <QCoreApplication>
+#include <QDir>
+
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
+#include <cctype>
+
+#include "DictionaryManager.h"
+#include "SpellingVariations.h"
+#include "TextChecker.h"
+#include "SuggestionEngine.h"
+#include "AutocompleteEngine.h"
+
+using namespace std;
+
+// Removes punctuation and converts input to lowercase.
+string cleanInput(const string& input)
+{
+    string result;
+
+    for (unsigned char ch : input)
+    {
+        if (isalnum(ch))
+        {
+            result += static_cast<char>(tolower(ch));
+        }
+    }
+
+    return result;
+}
+
+// Displays spelling suggestions for unknown words.
+void displayUnknownSuggestions(
+    const vector<WordResult>& results,
+    SuggestionEngine& suggestionEngine)
+{
+    for (const WordResult& result : results)
+    {
+        if (result.status == UNKNOWN)
+        {
+            vector<Suggestion> suggestions =
+suggestionEngine.getSuggestions(cleanInput(result.originalWord));
+            cout << "Suggestions for " << result.originalWord << ":";
+
+            if (suggestions.empty())
+            {
+                cout << " No suitable suggestions found.\n";
+            }
+            else
+            {
+                cout << "\n";
+
+                for (const Suggestion& suggestion : suggestions)
+                {
+                    cout << "  " << suggestion.word
+                         << " (frequency: " << suggestion.frequency << ")\n";
+                }
+            }
+        }
+    }
+}
+
+// Checks a sentence and displays its results and suggestions.
+void checkAndDisplay(
+    const string& sentence,
+    TextChecker& textChecker,
+    SuggestionEngine& suggestionEngine)
+{
+    vector<WordResult> results = textChecker.checkSentence(sentence);
+
+    textChecker.displayResults(results);
+
+    displayUnknownSuggestions(results, suggestionEngine);
+}
+
+// Reads a non-negative integer from the user.
+bool readFrequency(int& frequency)
+{
+    string input;
+    getline(cin, input);
+
+    stringstream stream(input);
+    char extraCharacter;
+
+    if (!(stream >> frequency) || (stream >> extraCharacter))
+    {
+        return false;
+    }
+
+    return frequency >= 0;
+}
 
 int main(int argc, char *argv[])
 {
-    QCoreApplication a(argc, argv);
+    QCoreApplication app(argc, argv);
 
-    // Set up code that uses the Qt event loop here.
-    // Call QCoreApplication::quit() or QCoreApplication::exit() to quit the application.
-    // A not very useful example would be including
-    // #include <QTimer>
-    // near the top of the file and calling
-    // QTimer::singleShot(5000, &a, &QCoreApplication::quit);
-    // which quits the application after 5 seconds.
+    // Find the project directory relative to the executable.
+    QString projectDirectory =
+        QDir(QCoreApplication::applicationDirPath()).filePath("../../");
 
-    // If you do not need a running Qt event loop, remove the call
-    // to QCoreApplication::exec() or use the Non-Qt Plain C++ Application template.
+    projectDirectory = QDir::cleanPath(projectDirectory);
 
-    return QCoreApplication::exec();
+    QString dictionaryPath =
+        QDir(projectDirectory).filePath("dictionary.txt");
+
+    QString sentencesPath =
+        QDir(projectDirectory).filePath("sentences.txt");
+
+    // Load the dictionary.
+    DictionaryManager dictionaryManager(dictionaryPath.toStdString());
+
+    if (!dictionaryManager.loadDictionary())
+    {
+        cout << "ERROR: Could not load the dictionary file.\n";
+        return 1;
+    }
+
+    SpellingVariations spellingVariations;
+
+    TextChecker textChecker(
+        dictionaryManager,
+        spellingVariations
+        );
+
+    SuggestionEngine suggestionEngine(dictionaryManager);
+
+    AutocompleteEngine autocompleteEngine(dictionaryManager);
+
+    bool running = true;
+
+    while (running)
+    {
+        cout << "\n========== ARABIZI AUTOCORRECT ==========\n";
+        cout << "1. Check a sentence\n";
+        cout << "2. Check a text file\n";
+        cout << "3. Get spelling suggestions\n";
+        cout << "4. Autocomplete a word\n";
+        cout << "5. Add a dictionary word\n";
+        cout << "6. Delete a dictionary word\n";
+        cout << "7. Change preferred spelling\n";
+        cout << "8. Display dictionary statistics\n";
+        cout << "9. Save and exit\n";
+        cout << "=========================================\n";
+        cout << "Choose an option: ";
+
+        string choice;
+
+        if (!getline(cin, choice))
+        {
+            cout << "\nInput ended. Exiting program.\n";
+            break;
+        }
+
+        if (choice == "1")
+        {
+            string sentence;
+
+            cout << "\nEnter a sentence:\n";
+            getline(cin, sentence);
+
+            checkAndDisplay(
+                sentence,
+                textChecker,
+                suggestionEngine
+                );
+            dictionaryManager.saveDictionary();
+        }
+        else if (choice == "2")
+        {
+            ifstream inputFile(sentencesPath.toStdString());
+
+            if (!inputFile.is_open())
+            {
+                cout << "ERROR: Could not open sentences.txt.\n";
+                continue;
+            }
+
+            string sentence;
+            int lineNumber = 1;
+
+            cout << "\n========== TEXT FILE RESULTS ==========\n";
+
+            while (getline(inputFile, sentence))
+            {
+                cout << "\nLine " << lineNumber << ": "
+                     << sentence << "\n";
+
+                checkAndDisplay(
+                    sentence,
+                    textChecker,
+                    suggestionEngine
+                    );
+
+                lineNumber++;
+            }
+dictionaryManager.saveDictionary();
+            inputFile.close();
+
+            cout << "\nFinished checking the file.\n";
+        }
+        else if (choice == "3")
+        {
+            string word;
+
+            cout << "\nEnter a word: ";
+            getline(cin, word);
+
+            word = cleanInput(word);
+
+            vector<Suggestion> suggestions =
+                suggestionEngine.getSuggestions(word);
+
+            if (suggestions.empty())
+            {
+                cout << "No suitable suggestions found.\n";
+            }
+            else
+            {
+                cout << "\nSpelling suggestions:\n";
+
+                for (const Suggestion& suggestion : suggestions)
+                {
+                    cout << suggestion.word
+                         << " | Frequency: " << suggestion.frequency
+                         << " | Edit distance: " << suggestion.editDistance
+                         << "\n";
+                }
+            }
+        }
+        else if (choice == "4")
+        {
+            string prefix;
+
+            cout << "\nEnter a prefix (at least 2 characters): ";
+            getline(cin, prefix);
+
+            prefix = cleanInput(prefix);
+
+            vector<WordEntry> suggestions =
+                autocompleteEngine.getSuggestions(prefix);
+
+            if (suggestions.empty())
+            {
+                cout << "No autocomplete suggestions found.\n";
+            }
+            else
+            {
+                cout << "\nAutocomplete suggestions:\n";
+
+                for (const WordEntry& entry : suggestions)
+                {
+                    cout << entry.word
+                         << " | Frequency: " << entry.frequency
+                         << "\n";
+                }
+            }
+        }
+        else if (choice == "5")
+        {
+            string word;
+            int frequency;
+
+            cout << "\nEnter the new word: ";
+            getline(cin, word);
+
+            cout << "Enter its frequency (0 or greater): ";
+
+            if (!readFrequency(frequency))
+            {
+                cout << "Invalid frequency. Please enter a non-negative integer.\n";
+                continue;
+            }
+
+            if (dictionaryManager.addWord(cleanInput(word), frequency))
+            {
+                cout << "Word added successfully.\n";
+            }
+            else
+            {
+                cout << "Could not add the word. It may already exist or be invalid.\n";
+            }
+        }
+        else if (choice == "6")
+        {
+            string word;
+
+            cout << "\nEnter the word to delete: ";
+            getline(cin, word);
+
+            if (dictionaryManager.deleteWord(cleanInput(word)))
+            {
+                cout << "Word deleted successfully.\n";
+            }
+            else
+            {
+                cout << "Word was not found.\n";
+            }
+        }
+        else if (choice == "7")
+        {
+            string oldWord;
+            string newWord;
+
+            cout << "\nEnter the current spelling: ";
+            getline(cin, oldWord);
+
+            cout << "Enter the new preferred spelling: ";
+            getline(cin, newWord);
+
+            if (dictionaryManager.changePreferredSpelling(
+                    cleanInput(oldWord),
+                    cleanInput(newWord)))
+            {
+                cout << "Preferred spelling changed successfully.\n";
+            }
+            else
+            {
+                cout << "Could not change the spelling. Check both words.\n";
+            }
+        }
+        else if (choice == "8")
+        {
+            cout << "\n========== DICTIONARY STATISTICS ==========\n";
+            dictionaryManager.displayStatistics();
+        }
+        else if (choice == "9")
+        {
+            if (dictionaryManager.saveDictionary())
+            {
+                cout << "Dictionary saved successfully.\n";
+            }
+            else
+            {
+                cout << "WARNING: Could not save the dictionary.\n";
+            }
+
+            cout << "Thank you for using Arabizi Autocorrect!\n";
+            running = false;
+        }
+        else
+        {
+            cout << "Invalid choice. Please choose a number from 1 to 9.\n";
+        }
+    }
+
+    return 0;
 }

@@ -13,9 +13,11 @@ DictionaryManager::DictionaryManager(const string& file)
     : dictionary(16), fileName(file)
 {
 }
-
-
 // Load dictionary from file
+// The initial frequencies in dictionary.txt are estimated relative
+// usage scores based on common everyday Egyptian Arabizi usage.
+// They are not measured from a specific language corpus.
+// Frequencies are updated as users interact with the application.
 bool DictionaryManager::loadDictionary()
 {
     ifstream inputFile(fileName);
@@ -133,16 +135,11 @@ bool DictionaryManager::changePreferredSpelling(
 
 // Update word frequency
 bool DictionaryManager::updateWordFrequency(
-    const string& word, int amount)
+    const std::string& word,
+    int amount)
 {
-    if (dictionary.updateFrequency(word, amount))
-    {
-        return saveDictionary();
-    }
-
-    return false;
+    return dictionary.updateFrequency(word, amount);
 }
-
 
 // Search for a word
 WordEntry* DictionaryManager::findWord(const string& word)

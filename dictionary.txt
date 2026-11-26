@@ -22,15 +22,15 @@ youm 850
 so8ayar 750
 ya3melo 600
 drink 1000
-khalini 750
 market 900
 3omrek 800
-3amalt 750
-afwan 850
-8alat 950
 dayman 950
-be 1000
 za3lana 800
+3amalt 750
+8alat 950
+khalini 750
+be 1000
+afwan 850
 sadee2 800
 far5 900
 3aks 800
@@ -76,7 +76,7 @@ need 950
 2oly 800
 eh 1000
 kbeera 850
-el 1000
+el 1006
 wish 900
 masary 850
 bete3 850
@@ -109,7 +109,7 @@ mestany 850
 b7eb 850
 yegy 750
 ezzay 950
-hi 1000
+hi 1001
 ta3bana 850
 mdaye2 800
 off 1000
@@ -310,7 +310,7 @@ akeed 950
 show 950
 7asal 900
 gameela 750
-ya 1000
+ya 1003
 give 1000
 5ayfa 750
 efta7 850
@@ -338,7 +338,7 @@ awel 900
 motshaker 800
 2alby 800
 mango 850
-3ashan 950
+3ashan 953
 7awly 800
 tesba7i 750
 momken 900
@@ -358,7 +358,7 @@ ba3den 900
 gebna 850
 ketab 950
 ya3mel 700
-ba7eb 800
+ba7eb 803
 eb3atly 750
 nahar 850
 message 950
@@ -401,8 +401,8 @@ start 950
 goodmorning 900
 maybe 1000
 ommy 850
-3ayez 950
-bokra 1001
+3ayez 953
+bokra 1005
 ganb 850
 tomatem 850
 de2i2a 700
@@ -512,7 +512,7 @@ bent 950
 far7ana 800
 profile 850
 ba3mel 850
-gam3a 1000
+gam3a 1003
 batates 950
 try 950
 bortoqan 850
@@ -521,7 +521,7 @@ gaya 800
 kteer 850
 study 1000
 mestanya 800
-ana 1000
+ana 1008
 3ayezak 600
 tab3an 1000
 and 1000
@@ -571,7 +571,7 @@ besa3ed 600
 account 900
 learn 1000
 clean 950
-mesh 1000
+mesh 1003
 sokkar 900
 forget 850
 make 1000
@@ -641,7 +641,7 @@ sleep 1000
 yalla 1000
 3andoko 700
 seem 900
-3ayza 900
+3ayza 901
 3andak 850
 receive 900
 mnin 850
@@ -706,7 +706,7 @@ happen 950
 camera 850
 dah 950
 7orr 700
-shokran 1001
+shokran 1005
 fen 900
 tamanya 850
 keteer 950

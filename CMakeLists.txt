@@ -22,6 +22,10 @@ qt_add_executable(ArabiziAutocorrect
     SuggestionEngine.cpp
     AutocompleteEngine.h
     AutocompleteEngine.cpp
+    sentences.txt
+)
+set_target_properties(ArabiziAutocorrect PROPERTIES
+    WIN32_EXECUTABLE FALSE
 )
 
 target_link_libraries(ArabiziAutocorrect

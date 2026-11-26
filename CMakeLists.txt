@@ -20,6 +20,8 @@ qt_add_executable(ArabiziAutocorrect
     TextChecker.cpp
     SuggestionEngine.h
     SuggestionEngine.cpp
+    AutocompleteEngine.h
+    AutocompleteEngine.cpp
 )
 
 target_link_libraries(ArabiziAutocorrect

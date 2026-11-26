@@ -1,0 +1,25 @@
+
+# CMake build directories
+build/
+cmake-build-*/
+
+# Compiled files
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+*.lib
+
+# Qt Creator user settings
+*.user
+*.user.*
+
+# Generated Qt files
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# Operating system files
+.DS_Store
+Thumbs.db

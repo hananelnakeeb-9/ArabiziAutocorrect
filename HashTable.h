@@ -1,4 +1,23 @@
-
+/*
+ * HashTable Class
+ *
+ * Represents the custom hash table used to store dictionary
+ * words and their frequencies.
+ *
+ * Design decisions:
+ * - Uses open addressing with linear probing to resolve collisions.
+ * - Uses a custom hash function designed for letters and digits
+ *   because Arabizi words contain both English letters and numbers.
+ * - Uses tombstones to mark deleted positions so searches are
+ *   not interrupted by deleted entries.
+ * - Automatically resizes the table when its load factor
+ *   becomes greater than 0.7 to reduce collisions.
+ *
+ * Responsibilities:
+ * - Insert, search, and delete dictionary words.
+ * - Update word frequencies.
+ * - Collect hash table performance statistics.
+ */
 #ifndef HASHTABLE_H
 #define HASHTABLE_H
 

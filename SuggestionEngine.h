@@ -1,4 +1,25 @@
-
+/*
+ * SuggestionEngine Class
+ *
+ * Generates possible spelling corrections for unknown words.
+ *
+ * Responsibilities:
+ * - Compare an unknown word with dictionary words.
+ * - Calculate spelling similarity using Levenshtein edit distance.
+ * - Reject candidates that exceed the allowed edit distance.
+ * - Rank suitable candidates using spelling similarity and
+ *   word frequency.
+ * - Return up to three suggestions.
+ *
+ * Design decisions:
+ * - Uses Levenshtein distance because it measures the number
+ *   of single-character insertions, deletions, and substitutions
+ *   needed to transform one word into another.
+ * - Combines edit distance and frequency so that both spelling
+ *   similarity and common word usage affect the ranking.
+ * - Uses different edit-distance limits depending on word length
+ *   to avoid suggesting unrelated words.
+ */
 #ifndef SUGGESTIONENGINE_H
 #define SUGGESTIONENGINE_H
 

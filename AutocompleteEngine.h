@@ -1,4 +1,21 @@
-
+/*
+ * AutocompleteEngine Class
+ *
+ * Provides word completion based on a prefix entered by the user.
+ *
+ * Responsibilities:
+ * - Find dictionary words that begin with the entered prefix.
+ * - Normalize the prefix to lowercase.
+ * - Sort matching words according to their frequencies.
+ * - Return up to five suggestions.
+ *
+ * Design decisions:
+ * - Requires a prefix of at least two characters to reduce
+ *   overly broad and less useful results.
+ * - Uses word frequency to display commonly used words first.
+ * - Uses the existing dictionary instead of maintaining a
+ *   separate autocomplete data structure.
+ */
 #ifndef AUTOCOMPLETEENGINE_H
 #define AUTOCOMPLETEENGINE_H
 

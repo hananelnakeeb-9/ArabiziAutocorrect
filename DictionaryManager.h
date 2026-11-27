@@ -1,4 +1,24 @@
-
+/*
+ * DictionaryManager Class
+ *
+ * Manages the dictionary and acts as an interface between
+ * the application and the custom HashTable.
+ *
+ * Responsibilities:
+ * - Load dictionary words and frequencies from dictionary.txt.
+ * - Save dictionary changes to the file.
+ * - Add and delete dictionary words.
+ * - Change the preferred spelling of an existing word.
+ * - Update word frequencies when words are used.
+ * - Provide access to dictionary entries and statistics.
+ *
+ * Design decisions:
+ * - Uses a HashTable object for efficient word storage and lookup.
+ * - Keeps the dictionary filename as a member so the same file
+ *   is used when loading and saving.
+ * - Separates file management from the hash table implementation
+ *   to make both components easier to maintain.
+ */
 #ifndef DICTIONARYMANAGER_H
 #define DICTIONARYMANAGER_H
 

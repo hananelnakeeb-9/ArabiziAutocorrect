@@ -1,4 +1,22 @@
-
+/*
+ * SpellingVariations Class
+ *
+ * Stores and recognizes common alternative spellings of
+ * Egyptian Arabizi words and maps them to preferred spellings.
+ *
+ * Responsibilities:
+ * - Store alternative and preferred spelling pairs.
+ * - Normalize words to lowercase before comparing them.
+ * - Identify whether a word is a known spelling variation.
+ * - Return the preferred spelling when a variation is found.
+ *
+ * Design decisions:
+ * - Uses a vector of pairs because each variation is associated
+ *   with one preferred spelling.
+ * - Keeps spelling variations separate from the main dictionary
+ *   so that alternative spellings do not need to be stored as
+ *   independent dictionary entries.
+ */
 #ifndef SPELLINGVARIATIONS_H
 #define SPELLINGVARIATIONS_H
 

@@ -1,4 +1,104 @@
+/*
+============================================================
+PROJECT: ARABIZI AUTOCORRECT
+COURSE: Fundamentals of Computing II
 
+TEAM MEMBERS:
+1. Name: [Hanan Ahmed Elnakeeb]
+   AUC ID: [900253826]
+------------------------------------------------------------
+PROGRAM OVERVIEW:
+Arabizi Autocorrect is a C++ application that checks
+Egyptian Arabizi spelling using a custom hash table.
+
+The application loads a dictionary containing words and
+their frequencies. It identifies correct words, recognizes
+common spelling variations, suggests corrections for unknown
+words, and provides autocomplete functionality.
+
+The program consists of separate modules for dictionary
+storage, spelling variations, text checking, suggestions,
+and autocomplete.
+FEATURE MAP:
+
+F1 - Dictionary:
+     dictionary.txt
+     DictionaryManager::loadDictionary()
+
+F2 - Custom Hash Table:
+     HashTable.h / HashTable.cpp
+     HashTable class
+
+F3 - Spelling Variations:
+     SpellingVariations.h / SpellingVariations.cpp
+     SpellingVariations class
+
+F4 - Text Checking:
+     TextChecker.h / TextChecker.cpp
+     TextChecker::checkSentence()
+
+F5 - Spelling Suggestions:
+     SuggestionEngine.h / SuggestionEngine.cpp
+     SuggestionEngine::getSuggestions()
+
+F6 - Autocomplete:
+     AutocompleteEngine.h / AutocompleteEngine.cpp
+     AutocompleteEngine::getSuggestions()
+
+F7 - Dictionary Management:
+     DictionaryManager.h / DictionaryManager.cpp
+     addWord(), deleteWord(),
+     changePreferredSpelling(),
+     updateWordFrequency(), saveDictionary()
+
+F8 - Application Interface:
+     main.cpp
+     main() and the application menu
+
+DICTIONARY CONSTRUCTION AND FREQUENCIES:
+The dictionary contains approximately 800 unique words,
+including common Egyptian Arabizi words and some commonly
+used English words.
+Initial frequencies are estimated relative usage scores
+based on everyday language usage.
+Word frequencies are updated when recognized dictionary
+words appear during text checking.
+
+SPELLING VARIATIONS (F3):
+The application supports:
+1. Repeated letters:
+   ezzay -> ezay
+2. Different vowel spelling:
+   bukra -> bokra
+3. Missing vowels:
+   3lshan -> 3ashan
+4. Different transliteration:
+   shukran -> shokran
+5. Shortened spelling:
+   3ayz -> 3ayez
+
+SUGGESTION RANKING (F5):
+The application uses Levenshtein edit distance to measure
+the difference between an unknown word and dictionary words.
+Candidates outside the allowed edit-distance threshold
+are rejected.Remaining candidates are ranked using a score combining
+spelling similarity and word frequency.
+The application displays up to three suggestions.
+
+COMPILATION AND RUNNING:
+1. Open the project in Qt Creator.
+2. Configure the project using the Qt MinGW kit.
+3. Build the project.
+4. Run the application.
+5. Select features using the console menu.
+--The dictionary.txt and sentences.txt files must be
+available in the project root directory.
+
+------------------------------------------------------------
+AI USAGE LOG: https://chatgpt.com/share/6b0968a4-9aa8-83ea-b044-ecd9104858c8
+
+============================================================
+*/
 #include <QCoreApplication>
 #include <QDir>
 
